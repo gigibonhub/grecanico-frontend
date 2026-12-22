@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#1a1208">
-<meta name="description" content="Dizionario digitale del Grecanico calabrese">
-<title>Γκρεκάνικο · Dizionario Grecanico</title>
+<meta name="description" content="Dizionario digitale del Grecocalabro">
+<title>Γκρεκάνικο · Dizionario Grecocalabro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -400,6 +400,8 @@ body { font-family: var(--font-body); background: var(--cream); color: var(--ink
 .lex-pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:20px 0;color:var(--ink3);font-size:13px}.lex-pagination button:disabled{opacity:.42;cursor:default}.bulk-panel{padding:14px 16px;margin:0 0 16px;background:var(--cream2);border:1px solid var(--cream3);border-radius:12px;display:grid;gap:10px}.bulk-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.draft-select{accent-color:var(--gold);width:16px;height:16px}
 
 #bulk-delete-panel[hidden]{display:none!important}
+
+#original-controls button:disabled { opacity:.45; cursor:not-allowed; }
 </style>
 </head>
 <body>
@@ -408,7 +410,7 @@ body { font-family: var(--font-body); background: var(--cream); color: var(--ink
 <div id="login-page" class="login-page">
   <div class="login-box">
     <div class="login-logo">Γκρεκάνικο <span>·</span></div>
-    <div class="login-sub">Dizionario digitale del Grecanico calabrese</div>
+    <div class="login-sub">Dizionario digitale del Grecocalabro</div>
     <div class="login-tabs">
       <div class="login-tab active" onclick="switchLoginTab('login')">Accedi</div>
       <div class="login-tab" onclick="switchLoginTab('register')">Registrati</div>
@@ -446,7 +448,7 @@ body { font-family: var(--font-body); background: var(--cream); color: var(--ink
 
   <!-- TOPBAR -->
   <header class="topbar">
-    <div class="topbar-logo" onclick="goPage('home')">Γκρεκάνικο <span>Grecanico</span></div>
+    <div class="topbar-logo" onclick="goPage('home')">Γκρεκάνικο <span>Grecocalabro</span></div>
     <div class="topbar-search">
       <svg class="topbar-search-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l3 3"/></svg>
       <input type="text" placeholder="Cerca un termine..." id="topbar-search-input" onkeydown="if(event.key==='Enter')doTopSearch()">
@@ -486,8 +488,8 @@ body { font-family: var(--font-body); background: var(--cream); color: var(--ink
   <div class="page active" id="page-home">
     <div class="hero">
       <div class="hero-eyebrow">Patrimonio Linguistico della Calabria</div>
-      <h1 class="hero-title"><strong>Γκρεκάνικο</strong><br>Dizionario Grecanico</h1>
-      <p class="hero-subtitle" id="hero-subtitle">Il dizionario digitale della lingua grecanica calabrese, con definizioni, esempi, audio e documenti multimediali.</p>
+      <h1 class="hero-title"><strong>Γκρεκάνικο</strong><br>Dizionario Grecocalabro</h1>
+      <p class="hero-subtitle" id="hero-subtitle">Il dizionario digitale della lingua grecocalabra, con definizioni, esempi, audio e documenti multimediali.</p>
       <div class="hero-search">
         <input type="text" placeholder="Cerca un termine..." id="hero-search-input" onkeydown="if(event.key==='Enter')doHeroSearch()">
         <button class="hero-search-btn" onclick="doHeroSearch()">→</button>
@@ -502,7 +504,7 @@ body { font-family: var(--font-body); background: var(--cream); color: var(--ink
     <div class="section">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px">
         <div>
-          <div class="section-title">Sfoglia l’alfabeto</div><div id="dict-title" style="font-size:12px;color:var(--ink3)">Dizionario Grecanico → Italiano</div>
+          <div class="section-title">Sfoglia l’alfabeto</div><div id="dict-title" style="font-size:12px;color:var(--ink3)">Dizionario Grecocalabro → Italiano</div>
           <div class="section-sub">Seleziona una lettera per navigare i termini</div>
         </div>
         <div class="filter-chips" id="cat-filters">
@@ -531,7 +533,7 @@ body { font-family: var(--font-body); background: var(--cream); color: var(--ink
         <div class="search-count" id="search-count-label">Inserisci un termine per cercare</div>
       </div>
       <div style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-        <input class="form-input" style="width:220px" type="text" placeholder="Termine..." id="adv-search-input" onkeydown="if(event.key==='Enter')doAdvSearch()">
+        <input class="form-input" style="width:220px" type="text" placeholder="Termine (anche senza accento)" id="adv-search-input" onkeydown="if(event.key==='Enter')doAdvSearch()">
         <select class="form-select" style="width:140px" id="adv-cat-filter" onchange="doAdvSearch()">
           <option value="">Tutte le categorie</option>
           <option value="NOUN">Sostantivi</option>
@@ -623,8 +625,8 @@ body { font-family: var(--font-body); background: var(--cream); color: var(--ink
           </select>
           <select class="form-select" style="width:160px" id="admin-dir-filter" onchange="renderAdminTable()">
             <option value="">Entrambe le direzioni</option>
-            <option value="GR_IT">Greco → Italiano</option>
-            <option value="IT_GR">Italiano → Greco</option>
+            <option value="GR_IT">Grecocalabro → Italiano</option>
+            <option value="IT_GR">Italiano → Grecocalabro</option>
           </select>
           <select class="form-select" style="width:180px" id="admin-category-filter" onchange="renderAdminTable()"><option value="">Tutte le categorie</option><option value="NOUN">Sostantivi</option><option value="VERB">Verbi</option><option value="ADJ">Aggettivi</option><option value="ADV">Avverbi</option><option value="EXPR">Altre categorie</option></select>
         </div>
@@ -672,8 +674,8 @@ body { font-family: var(--font-body); background: var(--cream); color: var(--ink
           <div class="form-row">
             <div class="form-group"><label class="form-label">Direzione <span>*</span></label>
               <select class="form-select" id="admin-direction">
-                <option value="GR_IT">Greco → Italiano</option>
-                <option value="IT_GR">Italiano → Greco</option>
+                <option value="GR_IT">Grecocalabro → Italiano</option>
+                <option value="IT_GR">Italiano → Grecocalabro</option>
               </select>
             </div>
             <div class="form-group"><label class="form-label">Categoria <span>*</span></label>
@@ -702,7 +704,7 @@ body { font-family: var(--font-body); background: var(--cream); color: var(--ink
           </div>
           <div class="form-group"><label class="form-label">Definizione estesa</label><textarea class="form-textarea" id="admin-def"></textarea></div>
           <div class="form-row">
-            <div class="form-group"><label class="form-label">Esempio in Grecanico</label><input class="form-input" id="admin-ex-gr" type="text"></div>
+            <div class="form-group"><label class="form-label">Esempio in Grecocalabro</label><input class="form-input" id="admin-ex-gr" type="text"></div>
             <div class="form-group"><label class="form-label">Traduzione esempio</label><input class="form-input" id="admin-ex-it" type="text"></div>
           </div>
           <div class="form-row">
@@ -737,7 +739,7 @@ body { font-family: var(--font-body); background: var(--cream); color: var(--ink
             <label class="form-label" for="import-format">Formato del dizionario</label>
             <select class="form-select" id="import-format" onchange="resetOriginalImport()">
               <option value="standard">Modello Excel standard</option>
-              <option value="original">Dizionario originale Italiano → Grecanico (senza intestazioni)</option>
+              <option value="original">Dizionario originale Italiano → Grecocalabro (senza intestazioni)</option>
             </select>
             <p style="font-size:12px;color:var(--ink3);margin-top:5px">Il formato originale conserva le espressioni nelle coppie di colonne e crea le voci in bozza.</p>
           </div>
@@ -765,9 +767,9 @@ body { font-family: var(--font-body); background: var(--cream); color: var(--ink
             <div id="original-report" style="white-space:pre-wrap;background:var(--cream2);padding:16px;border-radius:var(--radius);margin-bottom:14px"></div>
             <div id="original-samples" style="overflow-x:auto;margin-bottom:14px"></div>
             <button class="btn-primary" id="original-pilot-btn" onclick="runOriginalImport(false)" disabled>Importa 10 righe di prova (bozza)</button>
-            <button class="btn-secondary" id="original-all-btn" onclick="runOriginalImport(true)" disabled>Importa le restanti righe a blocchi</button>
+            <button class="btn-secondary" id="original-all-btn" onclick="runOriginalImport(true)" disabled>Importa a blocchi / Riprendi</button>
             <button class="btn-secondary" id="original-stop-btn" onclick="originalStop=true" style="display:none">Ferma dopo il blocco corrente</button>
-            <p style="font-size:12px;color:var(--ink3);margin-top:8px">Controlla le voci di prova in Admin prima di procedere con il resto. Non chiudere la pagina durante un blocco. Le voci già presenti non vengono sovrascritte.</p>
+            <p style="font-size:12px;color:var(--ink3);margin-top:8px">Controlla prima le voci di prova in Admin. Dopo una nuova analisi puoi ripartire dalla prima riga: le voci già presenti non vengono sovrascritte. Non chiudere la pagina durante un blocco.</p>
             <div id="original-progress" style="white-space:pre-wrap;margin-top:12px"></div>
           </div>
           <div id="import-result" style="display:none;margin-top:20px"></div>
@@ -839,13 +841,13 @@ function setDirection(dir) {
   var heroInput = document.getElementById('hero-search-input');
   var topInput = document.getElementById('topbar-search-input');
   if(dir === 'GR_IT') {
-    if(dictTitle) dictTitle.textContent = 'Dizionario Grecanico - Italiano';
-    if(heroSub) heroSub.textContent = 'Il dizionario digitale della lingua grecanica calabrese, con definizioni, esempi, audio e documenti multimediali.';
-    if(heroInput) heroInput.placeholder = 'Cerca in Grecanico...';
-    if(topInput) topInput.placeholder = 'Cerca in Grecanico...';
+    if(dictTitle) dictTitle.textContent = 'Dizionario Grecocalabro - Italiano';
+    if(heroSub) heroSub.textContent = 'Il dizionario digitale della lingua grecocalabra, con definizioni, esempi, audio e documenti multimediali.';
+    if(heroInput) heroInput.placeholder = 'Cerca in Grecocalabro...';
+    if(topInput) topInput.placeholder = 'Cerca in Grecocalabro...';
   } else {
-    if(dictTitle) dictTitle.textContent = 'Dizionario Italiano - Grecanico';
-    if(heroSub) heroSub.textContent = 'Il dizionario digitale della lingua grecanica calabrese, con definizioni, esempi, audio e documenti multimediali.';
+    if(dictTitle) dictTitle.textContent = 'Dizionario Italiano - Grecocalabro';
+    if(heroSub) heroSub.textContent = 'Il dizionario digitale della lingua grecocalabra, con definizioni, esempi, audio e documenti multimediali.';
     if(heroInput) heroInput.placeholder = 'Cerca in Italiano...';
     if(topInput) topInput.placeholder = 'Cerca in Italiano...';
   }
@@ -1039,8 +1041,8 @@ function renderLemmaCards(list) {
       '<div class="lemma-card-word">'+esc(l.word)+'</div>' +
       (l.phonetic?'<div class="lemma-card-phonetic">'+esc(l.phonetic)+'</div>':'') +
       (l.variants?'<div class="lemma-card-variants">'+esc(l.variants)+'</div>':'') +
-      '<div class="lex-badges"><span class="lex-badge '+cat+'">'+esc(grammarDisplay(l.grammaticalCategory,l.cat))+'</span></div>' +
-      '<div class="lemma-card-trans">'+esc(preview||'')+'</div>' +
+      (l.direction!=='IT_GR'?'<div class="lex-badges"><span class="lex-badge '+cat+'">'+esc(grammarDisplay(l.grammaticalCategory,l.cat))+'</span></div>':'') +
+      '<div class="lemma-card-trans">'+formatSlashText(preview||'')+'</div>' +
       (l.hasAudio||l.hasPhoto||l.hasVideo?'<div class="lex-badges">'+mediaBadges(l)+'</div>':'') + '</div>';
   }).join('');
 }
@@ -1054,6 +1056,16 @@ function escapeScheda(value) {
   });
 }
 
+// Conserva le barre e rende in corsivo soltanto il testo compreso tra loro.
+function formatSlashText(value) {
+  var text=String(value==null?'':value), html='', start=0;
+  var pattern=/\/([^/\r\n]+)\//g, match;
+  while((match=pattern.exec(text))!==null){
+    html+=escapeScheda(text.slice(start,match.index))+'/<em>'+escapeScheda(match[1])+'</em>/';
+    start=pattern.lastIndex;
+  }
+  return html+escapeScheda(text.slice(start));
+}
 function mediaEntries(l,kind) {
   var m=l.media||{};
   var items=Array.isArray(m)?m.filter(function(x){return x&&String(x.type).toLowerCase()===kind;}):m[kind];
@@ -1079,25 +1091,26 @@ async function openScheda(id) {
   var esc=escapeScheda, isGreek=l.direction!=='IT_GR', isAuth=currentUser&&currentUser.role!=='guest';
   var saved=savedWords.some(function(x){return String(x)===String(id);});
   var cat=['noun','verb','adj','adv','expr'].includes(l.cat)?l.cat:'';
-  var meta=[l.phonetic,l.grammaticalCategory||catLabel(l.cat),l.grammaticalExceptions,l.area].filter(Boolean);
-  var html='<article class="scheda-panel"><div class="scheda-eyebrow">'+(isGreek?'Grecanico → Italiano':'Italiano → Grecanico')+'</div>';
-  html+='<div class="scheda-header"><h1 class="scheda-word">'+esc(l.word)+'</h1><div class="scheda-actions"><span class="lex-badge '+cat+'">'+esc(grammarDisplay(l.grammaticalCategory,l.cat))+'</span><button class="scheda-action-btn scheda-close-btn" id="scheda-close-btn" aria-label="Chiudi scheda">×</button></div></div>';
+  var meta=[l.phonetic,isGreek?(l.grammaticalCategory||catLabel(l.cat)):null,l.grammaticalExceptions,l.area].filter(Boolean);
+  var html='<article class="scheda-panel"><div class="scheda-eyebrow">'+(isGreek?'Grecocalabro → Italiano':'Italiano → Grecocalabro')+'</div>';
+  html+='<div class="scheda-header"><h1 class="scheda-word">'+esc(l.word)+'</h1><div class="scheda-actions">'+(isGreek?'<span class="lex-badge '+cat+'">'+esc(grammarDisplay(l.grammaticalCategory,l.cat))+'</span>':'')+'<button class="scheda-action-btn scheda-close-btn" id="scheda-close-btn" aria-label="Chiudi scheda">×</button></div></div>';
   if(meta.length)html+='<div class="scheda-phonetic">'+esc(meta.join(' · '))+'</div>';
   if(l.variants)html+='<div class="lemma-card-variants">Varianti: '+esc(l.variants)+'</div>';
   if(l.hasAudio||mediaEntries(l,'audio').length)html+='<div class="scheda-controls" style="margin-top:10px"><button class="btn-primary" id="scheda-audio-btn">▶ Ascolta pronuncia</button></div>';
   var translations=Array.isArray(l.translations)?l.translations:[];
   var main=l.it||(translations[0]&&translations[0].text)||'';
-  if(main||translations.length){html+='<section class="scheda-section"><h2 class="scheda-section-title">'+(isGreek?'Traduzione italiana':'Traduzione grecanica')+'</h2><div class="scheda-main-translation">'+esc(main)+'</div>'; translations.filter(function(t){return t&&t.text&&String(t.text).trim()!==String(main).trim();}).forEach(function(t,i){html+='<div class="scheda-translation">'+(i+1)+'. '+esc(t.text)+'</div>';});html+='</section>';}
-  if(l.def){var imported=/^Fonte: .*?, riga \d+\nTrascrizione originale:/.test(l.def);html+=imported?'<details class="scheda-section"><summary class="scheda-section-title">Fonte e trascrizione originale</summary><p class="scheda-definition">'+esc(l.def)+'</p></details>':'<section class="scheda-section"><h2 class="scheda-section-title">Definizione</h2><p class="scheda-definition">'+esc(l.def)+'</p></section>';}
+  if(main||translations.length){html+='<section class="scheda-section"><h2 class="scheda-section-title">'+'Traduzione'+'</h2><div class="scheda-main-translation">'+formatSlashText(main)+'</div>'; translations.filter(function(t){return t&&t.text&&String(t.text).trim()!==String(main).trim();}).forEach(function(t,i){html+='<div class="scheda-translation">'+(i+1)+'. '+formatSlashText(t.text)+'</div>';});html+='</section>';}
+  if(l.def){var imported=/^Fonte:.*?\r?\nTrascrizione originale:/i.test(l.def);if(!imported||adminView)html+=imported?'<details class="scheda-section"><summary class="scheda-section-title">Fonte e trascrizione originale</summary><p class="scheda-definition">'+esc(l.def)+'</p></details>':'<section class="scheda-section"><h2 class="scheda-section-title">Definizione</h2><p class="scheda-definition">'+esc(l.def)+'</p></section>';}
   var examples=l.examples.length?l.examples:(l.exGr||l.exIt?[{textGr:l.exGr,textIt:l.exIt}]:[]);
   if(examples.length){html+='<section class="scheda-section"><h2 class="scheda-section-title">Esempi d’uso</h2>';examples.forEach(function(e){html+='<div class="scheda-example" style="margin-bottom:6px">'+(e.textGr?'<div class="scheda-example-gr">'+esc(e.textGr)+'</div>':'')+(e.textIt?'<div class="scheda-example-it">'+esc(e.textIt)+'</div>':'')+'</div>';});html+='</section>';}
-  if(l.seeAlso||(l.relatedLemmas&&l.relatedLemmas.length)){html+='<section class="scheda-section"><h2 class="scheda-section-title">'+(l.direction==='IT_GR'?'Espressioni e locuzioni':'Rimandi e lemmi correlati')+'</h2>';if(l.seeAlso)html+='<div class="scheda-see-also">Vedi anche: <a href="#" id="scheda-see-also-link">'+esc(l.seeAlso)+'</a></div>';(l.relatedLemmas||[]).forEach(function(r){html+='<div class="scheda-related"><span class="scheda-related-cat">'+esc(r.category)+':</span> '+esc(r.term)+'</div>';});html+='</section>';}
+  if(l.seeAlso||(l.relatedLemmas&&l.relatedLemmas.length)){html+='<section class="scheda-section"><h2 class="scheda-section-title">'+(l.direction==='IT_GR'?'Espressioni e locuzioni':'Rimandi e lemmi correlati')+'</h2>';if(l.seeAlso)html+='<div class="scheda-see-also">Vedi anche: <a href="#" id="scheda-see-also-link">'+esc(l.seeAlso)+'</a></div>';(l.relatedLemmas||[]).forEach(function(r){html+='<div class="scheda-related"><span class="scheda-related-cat">'+formatSlashText(r.category)+':</span> '+formatSlashText(r.term)+'</div>';});html+='</section>';}
   if(l.tags&&l.tags.length){html+='<section class="scheda-section"><h2 class="scheda-section-title">Tag tematici</h2><div class="scheda-tags">';l.tags.forEach(function(t){html+='<span>'+esc(typeof t==='string'?t:t.name||t.label||(t.tag&&t.tag.name)||'')+'</span>';});html+='</div></section>';}
-  if(l.hasAudio||l.hasPhoto||l.hasVideo||['audio','photo','video'].some(function(k){return mediaEntries(l,k).length;})){
+  if(adminView&&(l.hasAudio||l.hasPhoto||l.hasVideo||['audio','photo','video'].some(function(k){return mediaEntries(l,k).length;}))){
     html+='<section class="scheda-section"><h2 class="scheda-section-title">Media associati</h2><div class="lex-badges">';
     [['audio','Audio','♫'],['photo','Foto','▣'],['video','Video','▶']].forEach(function(m){if(l['has'+m[0][0].toUpperCase()+m[0].slice(1)]||mediaEntries(l,m[0]).length)html+='<button class="lex-badge '+m[0]+'" id="media-'+m[0]+'">'+m[2]+' '+m[1]+'</button>';});
     html+='</div><div class="scheda-media-player" id="scheda-media-player"></div></section>';
   }
+  if(!adminView&&(l.hasAudio||mediaEntries(l,'audio').length))html+='<div class="scheda-media-player" id="scheda-media-player"></div>';
   html+='<div class="scheda-controls">';
   if(isAuth)html+='<button class="btn-primary'+(saved?' saved':'')+'" id="scheda-save-btn" aria-pressed="'+saved+'">♥ '+(saved?'Salvato':'Salva')+'</button>';
   html+='<button class="btn-secondary" id="scheda-share-btn">↗ Condividi</button><button class="btn-secondary" id="scheda-print-btn">Stampa</button>';
@@ -1177,7 +1190,7 @@ async function toggleSave(id) {
 
 async function shareWord(word,id) {
   var url=new URL(location.href);url.searchParams.set('lemma',id);
-  try { if(navigator.share){await navigator.share({title:'Grecanico - '+word,url:url.href});}else if(navigator.clipboard){await navigator.clipboard.writeText(url.href);showToast('Link copiato','success');}else{window.prompt('Copia il collegamento al vocabolo',url.href);} } catch(e){if(e.name!=='AbortError')window.prompt('Copia il collegamento al vocabolo',url.href);}
+  try { if(navigator.share){await navigator.share({title:'Grecocalabro - '+word,url:url.href});}else if(navigator.clipboard){await navigator.clipboard.writeText(url.href);showToast('Link copiato','success');}else{window.prompt('Copia il collegamento al vocabolo',url.href);} } catch(e){if(e.name!=='AbortError')window.prompt('Copia il collegamento al vocabolo',url.href);}
 }
 
 // ════════════════════════════════════════
@@ -1432,8 +1445,8 @@ async function saveNewLemma() {
     if(translations.length > 1 || relatedLemmas.length || document.getElementById('admin-seealso').value.trim()) {
       showToast('Voce con più significati o rimandi: crea la voce inversa manualmente per evitare errori','error'); return;
     }
-    var preview = 'VOCE PRINCIPALE\n' + w + ' → ' + it + ' (' + (dir === 'GR_IT' ? 'Grecanico → Italiano' : 'Italiano → Grecanico') + ')\n\n' +
-      'VOCE INVERSA (BOZZA)\n' + it + ' → ' + w + ' (' + (reverseDir === 'GR_IT' ? 'Grecanico → Italiano' : 'Italiano → Grecanico') + ')\n\n' +
+    var preview = 'VOCE PRINCIPALE\n' + w + ' → ' + it + ' (' + (dir === 'GR_IT' ? 'Grecocalabro → Italiano' : 'Italiano → Grecocalabro') + ')\n\n' +
+      'VOCE INVERSA (BOZZA)\n' + it + ' → ' + w + ' (' + (reverseDir === 'GR_IT' ? 'Grecocalabro → Italiano' : 'Italiano → Grecocalabro') + ')\n\n' +
       'La voce inversa non copierà automaticamente definizione, esempi o pronuncia.\n\nConfermi la creazione delle due voci?';
     if(!confirm(preview)) return;
   }
@@ -1698,15 +1711,16 @@ async function previewOriginalImport(){
   try{
     var data=await requestOriginal({preview:true,sheet:sheet});if(serial!==originalRequest)return;
     select.replaceChildren();data.sheets.forEach(function(name){var op=document.createElement('option');op.value=name;op.textContent=name;select.appendChild(op);});select.value=data.sheet;
-    originalState={sheet:data.sheet,offset:0,total:data.rows};
+    originalState={sheet:data.sheet,offset:0,total:data.rows,valid:data.valid};
     document.getElementById('original-report').textContent=['Foglio: '+data.sheet,'Righe non vuote: '+data.rows,'Righe con lemma e traduzione: '+data.valid,'Righe senza traduzione utilizzabile: '+data.skipped,'Espressioni associate: '+data.expressions,'Possibili voci inverse distinte (prima del controllo dei duplicati nel DB): '+data.reverseCandidates,'Righe con segnalazioni: '+data.reviewRows,'Nessuna modifica effettuata al database.'].join('\n');
-    var table=document.createElement('table');table.className='data-table';var head=table.insertRow();['Riga','Italiano','Grecanico','Categoria originale','Espressioni'].forEach(function(v){var th=document.createElement('th');th.textContent=v;head.appendChild(th);});data.samples.forEach(function(p){var tr=table.insertRow();[p.row,p.word,p.translation,p.gram,p.related.length].forEach(function(v){tr.insertCell().textContent=v;});});document.getElementById('original-samples').appendChild(table);
+    var table=document.createElement('table');table.className='data-table';var head=table.insertRow();['Riga','Italiano','Grecocalabro','Categoria originale','Espressioni'].forEach(function(v){var th=document.createElement('th');th.textContent=v;head.appendChild(th);});data.samples.forEach(function(p){var tr=table.insertRow();[p.row,p.word,p.translation,p.gram,p.related.length].forEach(function(v){tr.insertCell().textContent=v;});});document.getElementById('original-samples').appendChild(table);
     document.getElementById('original-pilot-btn').disabled=!data.valid;
+    document.getElementById('original-all-btn').disabled=!data.valid;
   }catch(e){if(serial===originalRequest)document.getElementById('original-report').textContent='Analisi non riuscita: '+e.message;}
 }
 async function runOriginalImport(all){
-  if(!originalState||originalBusy||!importFile)return;
-  var state=originalState;if(!confirm(all?'Importare le righe rimanenti in bozza, a blocchi?':'Importare le prime 10 righe in bozza?'))return;
+  if(!originalState||originalBusy||!importFile||!originalState.valid||originalState.offset>=originalState.total)return;
+  var state=originalState;if(!confirm(all?(state.offset===0?'Importare il foglio in bozza a blocchi, partendo dalla prima riga? Le voci già presenti non saranno sovrascritte.':'Riprendere l’importazione in bozza dalla riga '+(state.offset+1)+'?'):'Importare le prime 10 righe in bozza?'))return;
   originalBusy=true;originalStop=false;
   var reverse=document.getElementById('import-create-reverse').checked;
   var ids=['original-preview-btn','original-sheet','import-format','import-file-input','import-create-reverse','original-pilot-btn','original-all-btn'];ids.forEach(function(id){document.getElementById(id).disabled=true;});
@@ -1723,7 +1737,7 @@ async function runOriginalImport(all){
     if(state.offset===state.total)progress.appendChild(document.createTextNode('\nFoglio completato.'));
     renderAdminPage();
   }catch(e){progress.textContent+='\nImportazione interrotta: '+e.message+'\nUltima posizione confermata: '+state.offset+'. I blocchi precedenti restano salvati. Verifica prima di riprendere.';}
-  finally{originalBusy=false;ids.forEach(function(id){document.getElementById(id).disabled=false;});stop.style.display='none';document.getElementById('original-pilot-btn').disabled=state.offset!==0;document.getElementById('original-all-btn').disabled=state.offset===0||state.offset>=state.total;}
+  finally{originalBusy=false;ids.forEach(function(id){document.getElementById(id).disabled=false;});stop.style.display='none';document.getElementById('original-pilot-btn').disabled=state.offset!==0;document.getElementById('original-all-btn').disabled=!state.valid||state.offset>=state.total;}
 }
 
 
