@@ -1058,12 +1058,18 @@ function escapeScheda(value) {
   });
 }
 
-// Conserva le barre e rende in corsivo soltanto il testo compreso tra loro.
+// Nasconde le barre delimitatrici e rende in corsivo soltanto il testo compreso tra loro.
 function formatSlashText(value) {
   var text=String(value==null?'':value), html='', start=0;
   var pattern=/\/([^/\r\n]+)\//g, match;
   while((match=pattern.exec(text))!==null){
-    html+=escapeScheda(text.slice(start,match.index))+'/<em>'+escapeScheda(match[1])+'</em>/';
+    var before=text.slice(start,match.index);
+    var previous=text[match.index-1]||'';
+    var next=text[pattern.lastIndex]||'';
+    html+=escapeScheda(before);
+    if(/[\p{L}\p{N}:]/u.test(previous))html+=' ';
+    html+='<em>'+escapeScheda(match[1])+'</em>';
+    if(/[\p{L}\p{N}/]/u.test(next))html+=' ';
     start=pattern.lastIndex;
   }
   return html+escapeScheda(text.slice(start));
