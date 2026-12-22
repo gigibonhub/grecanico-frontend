@@ -129,7 +129,9 @@ body { font-family: var(--font-body); background: var(--cream); color: var(--ink
 .scheda-see-also a { color: var(--gold); text-decoration: none; font-weight: 600; font-style: normal; cursor: pointer; border-bottom: 1px solid var(--gold3); transition: var(--transition); }
 .scheda-see-also a:hover { color: var(--terracotta); border-color: var(--terracotta); }
 .scheda-related { font-size: 15px; color: var(--ink); line-height: 1.8; }
-.scheda-related-cat { font-style: italic; color: var(--ink3); }
+.scheda-related-cat { font-style: normal; color: inherit; }
+.scheda-related, .scheda-related-cat, .scheda-main-translation, .scheda-translation { font-style: normal; }
+.scheda-related em, .scheda-main-translation em, .scheda-translation em { font-style: italic; }
 .scheda-divider { height: 1px; background: var(--cream3); margin: 20px 0; }
 .scheda-back { display: inline-flex; align-items: center; gap: 8px; background: none; border: none; cursor: pointer; color: var(--ink3); font-size: 14px; font-family: var(--font-body); padding: 8px 0; transition: var(--transition); margin-bottom: 20px; }
 .scheda-back:hover { color: var(--ink); }
